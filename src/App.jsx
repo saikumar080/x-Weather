@@ -10,9 +10,7 @@ function App() {
   const API_KEY = import.meta.env.VITE_WEATHER_API_KEY;
 
   const getWeather = async () => {
-    if (!city.trim()) {
-      return;
-    }
+    if (!city.trim()) return;
 
     setLoading(true);
     setWeather(null);
@@ -22,15 +20,15 @@ function App() {
         `https://api.weatherapi.com/v1/current.json?key=${API_KEY}&q=${encodeURIComponent(city.trim())}`
       );
 
+      const data = await response.json();
+
       if (!response.ok) {
         throw new Error("Failed to fetch weather data");
       }
 
-      const data = await response.json();
-
       setWeather(data.current);
     } catch (error) {
-      alert("Failed to fetch weather data");
+      alert("Failed to fetch weather data", error.message);
       setWeather(null);
     } finally {
       setLoading(false);
@@ -54,7 +52,7 @@ function App() {
         </button>
       </div>
 
-      {loading && <p>Loading data…</p>}
+      {loading && <p>Loading data...</p>}
 
       {weather && (
         <div className="weather-cards">
